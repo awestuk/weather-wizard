@@ -27,7 +27,7 @@ const skies = [
       [
         2,
         'A milky veil spreads across the sky',
-        'The cirrus is joining up. Ice crystals in cirrostratus can scatter light into a halo. Does the veil keep thickening?',
+        'The cirrus is joining up. Light bending through ice crystals in cirrostratus can form a halo. Does the veil keep thickening?',
         12,
         'SE 9',
         1015,
@@ -103,7 +103,7 @@ const skies = [
       ],
       [
         2,
-        'A sharp squall sweeps through',
+        'A burst of heavy rain sweeps through',
         'A narrow band of heavy rain passes overhead. Air is being forced up rapidly along the boundary.',
         15,
         'W 26',
@@ -244,6 +244,15 @@ function eta(distance, speed, angle) {
   let hours = distance / (speed * Math.cos((angle * Math.PI) / 180));
   return [hours * 0.8, hours * 1.2];
 }
+// The station should never report the next observation before it happens.
+function observationIndex(p) {
+  return Math.min(5, Math.floor(p));
+}
+function rainHere(index, p) {
+  if (p < 3 || index === 2) return 0;
+  if (index === 0) return Math.min(1, Math.max(0, 5 - p));
+  return Math.max(0, 4 - p);
+}
 function atStage(s, p) {
   const k = Math.min(4, Math.floor(p)),
     a = s.clues[k],
@@ -251,8 +260,8 @@ function atStage(s, p) {
     f = p - k;
   return {
     time: s.hour + a[0] + (b[0] - a[0]) * f,
-    clue: s.clues[Math.round(p)],
-    temp: a[3] + (b[3] - a[3]) * f,
+    clue: s.clues[observationIndex(p)],
+    temp: a[3] + (b[3] - a[3]) * (p >= 2 && p < 3 && (s.answer === 1 || s.answer === 3) ? 0 : f),
     pressure: a[5] + (b[5] - a[5]) * f,
   };
 }

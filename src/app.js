@@ -56,7 +56,7 @@ function route() {
     set(
       'arrival',
       window
-        ? 'Rain in roughly ' + window.map((v) => v.toFixed(1)).join('–') + ' hours'
+        ? 'From the start · rain in roughly ' + window.map((v) => v.toFixed(1)).join('–') + ' hours'
         : 'Moving parallel to the band · no approach',
     );
   }
@@ -175,7 +175,7 @@ function refresh() {
   set('wind', a[4] + ' kt');
   set('pressure', Math.round(obs.pressure) + ' hPa');
   set('caption', a[1]);
-  set('look', stage < 2.5 ? 'What to notice.' : 'What happened.');
+  set('look', stage < 3 ? 'What to notice.' : 'What happened.');
   set('note', a[2]);
   $('progress').max = known ? 1000 : 400;
   $('progress').value = stage * 200;
@@ -335,7 +335,7 @@ function draw(t) {
   const rain = warm
     ? bounded(p - 2) * bounded(5 - p)
     : cold
-      ? bounded(1 - Math.abs(p - 3) * 1.62)
+      ? bounded(1 - Math.abs(p - 3))
       : shower
         ? bounded(p - 1) * bounded((4 - p) * 2)
         : 0;
@@ -357,10 +357,10 @@ function draw(t) {
     c.fillStyle = g;
     c.fillRect(-1, -1, 2, 2);
     c.restore();
-    if (!shower || Math.abs(p - 3) < 0.65) {
+    if (rainHere(day, p)) {
       c.save();
       seed = 26;
-      c.globalAlpha = rain * (shower ? bounded(1 - Math.abs(p - 3) * 1.6) : 1);
+      c.globalAlpha = rainHere(day, p);
       for (let i = 0; i < (warm ? 450 : 900); i++) {
         let xx = random() * w,
           yy = h * ((random() + t * (0.75 + 0.5 * random())) % 1);
