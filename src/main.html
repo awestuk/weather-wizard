@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weather Wizard · Weather School</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="logo">
+            <svg
+              viewBox="0 0 32 32"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M3 22h19c8 0 8-10 2-11a8 8 0 0 0-15 2C2 11-1 19 5 22M24 2v6M21 5h6M8 27h13" />
+            </svg>
+          </div>
+          <div>
+            <small>Weather School</small>
+            <h1>Weather Wizard</h1>
+          </div>
+        </div>
+        <button id="notes" aria-haspopup="dialog">Field notes</button>
+      </div>
+    </header>
+    <main>
+      <div class="split lead">
+        <h2>What’s coming over the horizon?</h2>
+        <nav id="days" class="tabs" aria-label="Forecast challenges"></nav>
+      </div>
+      <div class="layout">
+        <section class="card">
+          <div class="scene">
+            <canvas id="sky" aria-label="Looking across a UK valley"></canvas>
+            <div class="overlay">
+              <small id="place"></small>
+              <h2 id="clock"></h2>
+            </div>
+            <div id="stamp">UK &nbsp; · &nbsp; Valley view</div>
+            <div id="caption"></div>
+          </div>
+          <div class="strip">
+            <div><span>Air</span><b id="air"></b></div>
+            <div><span>Wind</span><b id="wind"></b></div>
+            <div><span>Pressure</span><b id="pressure"></b></div>
+          </div>
+          <div class="controls">
+            <button id="play" class="primary">▶ Watch</button
+            ><input
+              id="progress"
+              type="range"
+              aria-label="Time through the weather sequence"
+              min="0"
+              max="1000"
+              value="0"
+            /><button id="next">Next clue →</button>
+          </div>
+          <div class="callout"><b id="look"></b> <span id="note"></span></div>
+        </section>
+        <aside class="card panel">
+          <div class="split">
+            <small id="heading">Your forecast</small><span class="badge" id="score"></span>
+          </div>
+          <div id="quiz">
+            <h2>What will happen next?</h2>
+            <p>
+              Watch for a change in the clouds. Choose the most likely outcome to see how the day unfolds.
+            </p>
+            <div id="answers"></div>
+            <p class="hint">Prefer another look? Scrub back and compare the first two clues.</p>
+          </div>
+          <div hidden id="outcome" aria-live="polite">
+            <h2 id="result"></h2>
+            <p id="pick"></p>
+            <h3 id="answer"></h3>
+            <p id="lesson"></p>
+            <button id="again" class="primary">Next sky →</button>
+          </div>
+        </aside>
+      </div>
+      <section id="reveal" hidden class="card">
+        <div class="panel">
+          <div class="split">
+            <h2 id="mapTitle"></h2>
+            <button class="plain" id="reset">Original conditions</button>
+          </div>
+          <p id="detail"></p>
+          <div id="route">
+            <label
+              >Band speed <output id="speedText"></output
+              ><input type="range" id="speed" min="20" max="65" step="5" /></label
+            ><label
+              >Angle from a direct approach <output id="angleText"></output
+              ><input type="range" id="angle" min="0" max="90" step="5"
+            /></label>
+            <h3 id="arrival"></h3>
+            <p class="hint">
+              This is an illustrative rain band with an estimated distance, moving at constant speed.
+              Change its path to compare timing from the first observation. The replay above keeps the
+              original weather.
+            </p>
+          </div>
+        </div>
+        <canvas id="map" aria-label="Schematic weather map and direction of movement"></canvas>
+      </section>
+      <section class="card panel notebook">
+        <h3>Field notebook</h3>
+        <p id="log">Your predictions will appear here. Try comparing the first sky with the third.</p>
+        <details>
+          <summary>How confident can I be from one look?</summary>
+          <p>
+            Cirrus can arrive well ahead of rain or pass by on its own. A halo tells you about ice
+            crystals. A dark cloud can miss you. Look again later, check which way the clouds are moving
+            and see whether the next clues support your idea. For real decisions check a current forecast,
+            radar and warnings.
+          </p>
+        </details>
+        <button class="plain" id="clear">Start over</button>
+      </section>
+    </main>
+    <footer>
+      <span>Illustrative UK weather · For learning only</span><span>Never use for flight planning</span>
+    </footer>
+    <dialog id="guide">
+      <div class="split">
+        <h2>How to be a weather wizard</h2>
+        <button id="close">Close</button>
+      </div>
+      <h3>Read a sequence, not a single cloud</h3>
+      <p>
+        Look away from the Sun. Observe the cloud cover, how well you can see the hills, and whether the
+        light is sharp or diffuse. Come back later and compare. In these examples, winds are named for the
+        direction they come from, in knots. Pressure is in hPa.
+      </p>
+      <h3>Warm fronts</h3>
+      <p>
+        Warm moist air glides up over colder air. High ice wisps (cirrus) can give way to a thin veil
+        (cirrostratus), then a thicker sheet (altostratus). The Sun looks watery, shadows weaken and a
+        deep layer of nimbostratus may bring hours of widespread rain. The first clues can precede the
+        rain by many hours.
+      </p>
+      <h3>Cold fronts</h3>
+      <p>
+        Advancing cold air lifts warmer air. Some fronts bring a narrow line of deep clouds, a squally
+        spell of rain and a wind shift. Others have broad, less dramatic rain bands. A change from
+        southerly to westerly is one possible UK sequence. Cooler air behind the front can bring clear
+        intervals and showers.
+      </p>
+      <h3>Showers</h3>
+      <p>
+        Watch growing heaps of cloud with blue sky between them. A shaft of rain can pass over one village
+        and miss the next. A shower may take minutes to pass while a broad band can keep a region wet for
+        hours.
+      </p>
+      <p>
+        All four skies and station observations are fictional. The clock shows possible timings, never a
+        general countdown from seeing a cloud. The map uses distances to the rain band, which need not
+        coincide with the surface front.
+      </p>
+      <p>
+        <a target="_blank" rel="noopener" href="https://www.weather.gov/lmk/cloud_classification"
+          >NWS · Cloud classification</a
+        >
+        ·
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/waving-front"
+          >Met Office · Fronts</a
+        >
+      </p>
+    </dialog>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>
